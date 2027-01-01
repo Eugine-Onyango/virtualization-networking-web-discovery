@@ -44,6 +44,22 @@ Hands-on CompTIA Security+ lab (Checkpoint 1) demonstrating VirtualBox virtualiz
 
 ---
 
+## Visual Evidence Showcase
+
+### 1. Bridged Adapter Bidirectional Connectivity (`Windows -> Kali 192.168.1.200`)
+![Bridged Ping Success](screenshots/06c-windows-ping-kali-bridged-ok.png)
+
+### 2. Custom Local Web Server (`XAMPP` on Windows `localhost`)
+![Custom XAMPP Page](screenshots/07b-xampp-custom-index.png)
+
+### 3. Cross-Host Web Access from Kali Linux (`http://192.168.1.112`)
+![Kali Firefox Accessing XAMPP](screenshots/08a-kali-firefox-xampp.png)
+
+### 4. Active Service & Version Discovery (`nmap -sV 192.168.1.112`)
+![Nmap Service Version Scan](screenshots/09-kali-nmap-sv-scan.jpg)
+
+---
+
 ## Security Takeaways
 1. **Network Isolation Matters:** NAT isolates a VM from inbound LAN traffic by default, whereas Bridged Adapter exposes the VM directly on the physical network.
 2. **Minimize Exposed Services:** Running `nmap -sV` revealed not only Apache (`80`/`443`) but also an exposed database port (`3306`) and a local dev server (`8080`). In production, database ports should be bound to `127.0.0.1` or restricted via firewall rules, and server version banners should be minimized (`ServerTokens Prod`).
